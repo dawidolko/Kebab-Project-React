@@ -9,6 +9,7 @@ import {
   SocialIcons,
   SocialIconLink,
 } from "./Footer";
+import SupportLinks from "../Support/SupportLinks";
 
 const Footer = () => {
   return (
@@ -49,6 +50,9 @@ const Footer = () => {
             </SocialIcons>
           </SocialMediaWrap>
         </SocialMedia>
+        <div className="footer-support">
+          <SupportLinks />
+        </div>
       </FooterWrap>
     </FooterContainer>
   );

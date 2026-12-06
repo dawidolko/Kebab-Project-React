@@ -8,6 +8,7 @@ import {
   SidebarRoute,
   SideBtnWrap,
 } from "./Sidebar";
+import { NavSupportMenu } from "../Support/NavSupport";
 
 const Sidebar = ({ isOpen, toggle }) => {
   return (
@@ -23,6 +24,9 @@ const Sidebar = ({ isOpen, toggle }) => {
       <SideBtnWrap>
         <SidebarRoute href="#menu">Order Now</SidebarRoute>
       </SideBtnWrap>
+      <div className="sidebar-support">
+        <NavSupportMenu />
+      </div>
     </SidebarContainer>
   );
 };
