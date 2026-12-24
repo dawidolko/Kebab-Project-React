@@ -1,17 +1,42 @@
 /*
- * Support entry of the header and its panel, and the same pair of links in the phone menu.
- * The layout is shared with the author's other sites, the colours are the ones of this site.
+ * Navbar support entry next to the cart and its dropdown panel, plus the
+ * section at the end of the sidebar. Below 768 px the sidebar carries the
+ * options and the nav keeps only the logo, the cart and the menu icon.
  */
-.nsup,
-.nsup-menu {
-  --nsup-fg: var(--ink);
-  --nsup-muted: var(--ink-soft);
-  --nsup-bg: var(--surface);
-  --nsup-hover: var(--brand-soft);
-  --nsup-border: var(--edge);
-  --nsup-accent: var(--link);
-  --nsup-focus: var(--brand);
-  --nsup-radius: 1rem;
+.nav-support,
+.sidebar-support {
+  --nsup-fg: #ffffff;
+  --nsup-muted: #fce8d5;
+  --nsup-bg: #1a1a1a;
+  --nsup-hover: #2c1a0f;
+  --nsup-border: rgba(252, 232, 213, 0.45);
+  --nsup-accent: #d2691e;
+  --nsup-focus: #ffc500;
+  --nsup-radius: 10px;
+}
+
+.nav-support {
+  display: none;
+  align-items: center;
+  margin-left: 8px;
+}
+
+@media (min-width: 768px) {
+  .nav-support {
+    display: flex;
+  }
+}
+
+.sidebar-support {
+  width: min(300px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* On phones the sidebar content rises above the floating buttons in the corner. */
+@media (max-width: 767px) {
+  .sidebar-support {
+    margin-bottom: 120px;
+  }
 }
 
 .nsup {

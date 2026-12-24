@@ -1,32 +1,11 @@
 # Kebab House
 
-> Kebab House is a demonstration restaurant website by Dawid Olko. Visitors build a kebab layer by layer on a drawn picture, with a price worked out from the menu, fill a cart and see the finished order. The restaurant does not exist: nothing is cooked, sent or paid.
+> Kebab House is a demonstration restaurant website built with React and styled-components by Dawid Olko. It has one page with an interactive menu, desserts, a dish of the day and a live shopping cart.
 
-Prices: a filling costs what its dish costs on the menu, two fillings cost the middle of both, bread, vegetables and sauces are included. Small is three quarters of the regular price, large is one and a half. The menu has no allergen data.
+## Pages
 
-## Tools
+- [Home](https://kebab.dawidolko.pl/): the menu, desserts and cart
 
-- [Kebab builder](https://kebab.dawidolko.pl/): bread, filling, vegetables, sauces and size, with a live price
-- [Party calculator](https://kebab.dawidolko.pl/party-calculator/): kebabs for a number of guests, the cost and a shopping list
+## Author
 
-## Menu
-
-- [Whole menu with prices](https://kebab.dawidolko.pl/menu/)
-- [Classic Lamb Kebab, $12.99](https://kebab.dawidolko.pl/menu/classic-lamb-kebab/)
-- [Chicken Kebab Wrap, $11.49](https://kebab.dawidolko.pl/menu/chicken-kebab-wrap/)
-- [Falafel Plate, $10.99](https://kebab.dawidolko.pl/menu/falafel-plate/)
-- [Baklava Delight, $5.99](https://kebab.dawidolko.pl/menu/baklava/)
-- [Creamy Rice Pudding, $4.99](https://kebab.dawidolko.pl/menu/rice-pudding/)
-- [Sticky Date Cake, $6.49](https://kebab.dawidolko.pl/menu/sticky-date-cake/)
-
-## Guides
-
-- [Döner, shawarma and gyros compared](https://kebab.dawidolko.pl/guides/doner-shawarma-gyros/)
-- [Kebab sauces](https://kebab.dawidolko.pl/guides/kebab-sauces/)
-- [Pita, flatbread or wrap](https://kebab.dawidolko.pl/guides/pita-flatbread-or-wrap/)
-- [Reheating a kebab](https://kebab.dawidolko.pl/guides/reheat-a-kebab/)
-
-## About
-
-- [About this demonstration](https://kebab.dawidolko.pl/about/)
 - [Dawid Olko](https://dawidolko.pl): Fullstack / AI Developer, author of this project
