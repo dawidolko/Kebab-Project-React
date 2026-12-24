@@ -1,0 +1,160 @@
+/* Turns a page into its share picture: the headline and the drawing, nothing to press. */
+*,
+*::before,
+*::after {
+  animation: none !important;
+  transition: none !important;
+}
+.bar__tools,
+.nav,
+.trail,
+.foot,
+.a11yp,
+.supb,
+.toast-place,
+.builder__choose,
+.bill,
+.stage__tools,
+.builder__head p,
+main > :not(:first-child),
+.page > :not(.page-head, .one, .guide, .dishes, .picture-links, .party),
+.one__text > :not(h1, .lead),
+.prose,
+.guide__side .btn {
+  display: none !important;
+}
+html {
+  overflow: hidden;
+}
+:root {
+  --wide: 68rem;
+}
+.bar {
+  position: absolute !important;
+  inset: 0 0 auto;
+  background: none !important;
+  box-shadow: none !important;
+}
+.bar__row {
+  height: 6.5rem !important;
+}
+.logo {
+  font-size: 1.875rem !important;
+}
+.logo .mark {
+  width: 3rem;
+  height: 3rem;
+}
+h1 {
+  font-size: 4.25rem !important;
+  line-height: 1.05 !important;
+}
+.lead {
+  font-size: 1.625rem !important;
+}
+.builder {
+  display: flex !important;
+  height: 630px;
+}
+.stage {
+  position: static !important;
+  width: 52%;
+  height: 630px !important;
+  max-height: none !important;
+}
+.stage__kebab {
+  padding: 1rem 0 !important;
+}
+.builder__head {
+  display: grid;
+  align-items: center;
+  width: 48%;
+  padding: 4rem 2rem 0 3.5rem !important;
+}
+.builder__head h1 {
+  font-size: 5rem !important;
+}
+.page {
+  position: relative;
+  height: 630px;
+  overflow: hidden;
+  padding-top: 0 !important;
+}
+.one,
+.page:has(.page-head) {
+  height: 630px;
+}
+.one {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  align-items: center;
+  direction: rtl;
+}
+.one > * {
+  direction: ltr;
+}
+.one__text {
+  padding-top: 4rem;
+}
+.one__picture,
+.guide__picture {
+  display: grid;
+  place-items: center;
+  height: 520px;
+  border-radius: 2.5rem !important;
+}
+.one__picture img,
+.guide__picture img {
+  max-height: 480px !important;
+}
+.page-head {
+  position: absolute;
+  top: 7.5rem;
+  left: 0;
+  width: 33rem;
+}
+.guide__side {
+  position: absolute !important;
+  top: 55px;
+  right: 0;
+  width: 29rem;
+}
+.dishes,
+.picture-links {
+  position: absolute !important;
+  top: 55px;
+  right: 0;
+  width: 30rem;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 1rem !important;
+}
+.dish:nth-child(n + 5) {
+  display: none !important;
+}
+.dish > :not(.dish__picture),
+.picture-link > :not(.picture-link__picture) {
+  display: none !important;
+}
+.dish__picture,
+.picture-link__picture {
+  height: 252px;
+  margin: 0 !important;
+}
+.dish__picture img,
+.picture-link__picture img {
+  max-height: 212px !important;
+  object-fit: contain;
+}
+.party__set {
+  display: none !important;
+}
+.party__out {
+  position: absolute;
+  top: 55px;
+  right: 0;
+  width: 30rem;
+  padding: 2rem !important;
+}
+.party__shop {
+  display: none;
+}
