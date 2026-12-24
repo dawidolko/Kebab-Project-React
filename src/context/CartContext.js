@@ -1,56 +1,89 @@
+import { createContext, useCallback, useContext, useMemo, useReducer } from "react";
+
 /*
- * The cart as the whole site sees it. The header counts it, the drawer and the order page
- * change it, and the builder and the menu add to it, so it lives above all of them.
- */
-import React, { createContext, useContext, useEffect, useMemo, useReducer, useRef, useState } from "react";
-import { cartReducer, countOf, parseCart, totalOf } from "../lib/cart.js";
-import { readStored, store } from "../lib/browser.js";
+  The cart lives in a context rather than in the page component because three
+  separate parts of the tree need it: the product buttons that add to it, the
+  navbar badge that counts it, and the preview panel that lists it.
+
+  Quantities are keyed by product name, which is unique in the data file and is
+  also what the user sees — so a duplicate key would be a visible data bug
+  rather than a silent one.
+*/
 
 const CartContext = createContext(null);
-const KEY = "kebab-cart-v1";
+
+const initialState = { items: [], isOpen: false };
+
+function reducer(state, action) {
+  switch (action.type) {
+    case "add": {
+      const existing = state.items.find((i) => i.name === action.item.name);
+      const items = existing
+        ? state.items.map((i) =>
+            i.name === action.item.name ? { ...i, qty: i.qty + 1 } : i
+          )
+        : [...state.items, { ...action.item, qty: 1 }];
+      // Opening on add is the feedback that the click did something; without it
+      // the only change is a small number in the corner, which is easy to miss.
+      return { items, isOpen: true };
+    }
+    case "remove":
+      return { ...state, items: state.items.filter((i) => i.name !== action.name) };
+    case "decrement": {
+      const items = state.items
+        .map((i) => (i.name === action.name ? { ...i, qty: i.qty - 1 } : i))
+        .filter((i) => i.qty > 0);
+      return { ...state, items };
+    }
+    case "clear":
+      return { ...state, items: [] };
+    case "open":
+      return { ...state, isOpen: true };
+    case "close":
+      return { ...state, isOpen: false };
+    default:
+      return state;
+  }
+}
+
+/** Prices are authored as "$12.99" strings, so parse before summing. */
+function priceToNumber(price) {
+  const parsed = Number.parseFloat(String(price).replace(/[^0-9.]/g, ""));
+  return Number.isFinite(parsed) ? parsed : 0;
+}
 
 export function CartProvider({ children }) {
-  const [lines, dispatch] = useReducer(cartReducer, []);
-  const [isOpen, setOpen] = useState(false);
-  const loaded = useRef(false);
+  const [state, dispatch] = useReducer(reducer, initialState);
 
-  /* Read after the first render: the page arrives as HTML with an empty cart in it. */
-  useEffect(() => {
-    dispatch({ type: "load", lines: parseCart(readStored(KEY)) });
-    /* Another tab may change the cart as well. */
-    const changed = (event) => {
-      if (event.key === KEY) dispatch({ type: "load", lines: parseCart(event.newValue) });
+  const addItem = useCallback((item) => dispatch({ type: "add", item }), []);
+  const removeItem = useCallback((name) => dispatch({ type: "remove", name }), []);
+  const decrementItem = useCallback((name) => dispatch({ type: "decrement", name }), []);
+  const clearCart = useCallback(() => dispatch({ type: "clear" }), []);
+  const openCart = useCallback(() => dispatch({ type: "open" }), []);
+  const closeCart = useCallback(() => dispatch({ type: "close" }), []);
+
+  const value = useMemo(() => {
+    const count = state.items.reduce((sum, i) => sum + i.qty, 0);
+    const total = state.items.reduce((sum, i) => sum + priceToNumber(i.price) * i.qty, 0);
+    return {
+      items: state.items,
+      isOpen: state.isOpen,
+      count,
+      total,
+      addItem,
+      removeItem,
+      decrementItem,
+      clearCart,
+      openCart,
+      closeCart,
     };
-    window.addEventListener("storage", changed);
-    return () => window.removeEventListener("storage", changed);
-  }, []);
-
-  useEffect(() => {
-    if (loaded.current) store(KEY, JSON.stringify(lines));
-    loaded.current = true;
-  }, [lines]);
-
-  const value = useMemo(
-    () => ({
-      lines,
-      count: countOf(lines),
-      total: totalOf(lines),
-      isOpen,
-      add: (line) => dispatch({ type: "add", line }),
-      setQty: (key, qty) => dispatch({ type: "set", key, qty }),
-      load: (saved) => dispatch({ type: "load", lines: saved }),
-      clear: () => dispatch({ type: "clear" }),
-      open: () => setOpen(true),
-      close: () => setOpen(false),
-    }),
-    [lines, isOpen],
-  );
+  }, [state, addItem, removeItem, decrementItem, clearCart, openCart, closeCart]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
 
 export function useCart() {
-  const cart = useContext(CartContext);
-  if (!cart) throw new Error("useCart must be used inside <CartProvider>");
-  return cart;
+  const ctx = useContext(CartContext);
+  if (!ctx) throw new Error("useCart must be used inside <CartProvider>");
+  return ctx;
 }

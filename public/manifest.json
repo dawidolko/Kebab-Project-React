@@ -2,13 +2,13 @@
   "id": "/",
   "name": "Kebab House",
   "short_name": "Kebab House",
-  "description": "Demonstration restaurant with a kebab builder, a menu and a cart.",
+  "description": "Kebab House demo restaurant site with a menu, desserts and a cart.",
   "lang": "en",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f5f8ee",
-  "theme_color": "#f5f8ee",
+  "background_color": "#0d0909",
+  "theme_color": "#000000",
   "icons": [
     {
       "src": "/icon-192.png",
