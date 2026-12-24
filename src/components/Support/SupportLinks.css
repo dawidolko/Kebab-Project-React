@@ -1,32 +1,16 @@
 /*
- * Support block (GitHub Sponsors, Buy Coffee) and the Install app button
- * in the footer, in the Kebab House charcoal and chili palette.
+ * Support block (GitHub Sponsors, Buy Coffee) and the Install app button in the footer,
+ * in the colours of this site.
  */
 .sk-support {
-  --sk-fg: #ffffff;
-  --sk-muted: #fce8d5;
-  --sk-bg: #1a1414;
-  --sk-bg-hover: #2c1a0f;
-  --sk-border: rgba(252, 232, 213, 0.4);
-  --sk-accent: #d2691e;
-  --sk-focus: #ffc500;
-  --sk-radius: 6px;
-}
-
-.footer-support {
-  width: 100%;
-  max-width: 680px;
-  margin: 8px auto 16px;
-}
-
-.footer-support .sk-support__lead {
-  text-align: center;
-}
-
-@media (max-width: 767px) {
-  .footer-support {
-    margin-bottom: 120px;
-  }
+  --sk-fg: var(--ink);
+  --sk-muted: var(--ink-soft);
+  --sk-bg: transparent;
+  --sk-bg-hover: var(--brand-soft);
+  --sk-border: var(--edge);
+  --sk-accent: var(--link);
+  --sk-focus: var(--brand);
+  --sk-radius: 99px;
 }
 
 .sk-support {
