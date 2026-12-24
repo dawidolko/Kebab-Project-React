@@ -1,0 +1,282 @@
+/* The builder: picture on the left, choices on the right, the price always in sight. */
+.builder {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "stage head"
+    "stage choose"
+    "stage bill";
+  background: var(--page);
+}
+.builder__head {
+  grid-area: head;
+  padding: 2.25rem max(1.25rem, 50vw - var(--wide) / 2) 0 3rem;
+}
+.builder__head p {
+  margin-top: 0.625rem;
+  max-width: 34rem;
+  color: var(--ink-soft);
+}
+.builder__choose {
+  grid-area: choose;
+  padding: 1.25rem max(1.25rem, 50vw - var(--wide) / 2) 1.5rem 3rem;
+}
+.options {
+  display: grid;
+  align-content: start;
+  gap: 1.125rem;
+}
+
+.stage {
+  grid-area: stage;
+  position: sticky;
+  top: var(--bar);
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  height: calc(100dvh - var(--bar));
+  min-height: 34rem;
+  max-height: 60rem;
+  overflow: hidden;
+  background: var(--stage);
+}
+.stage__kebab {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  padding: 1.25rem 1rem 0;
+  overflow: visible;
+}
+.stage__tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem 1.5rem;
+}
+.stage__icons {
+  display: flex;
+  border-radius: 99px;
+  background: var(--surface);
+}
+
+/* A layer travels between its two places. */
+.moves {
+  transition: transform 0.65s cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+.lands {
+  animation: lands 0.5s cubic-bezier(0.25, 1.1, 0.45, 1) both;
+  animation-delay: calc(0.15s + var(--i) * 0.16s);
+}
+[data-settled] .lands {
+  animation-delay: 0s;
+}
+.flies {
+  animation: flies 0.32s ease-in both;
+}
+@keyframes lands {
+  from {
+    transform: translateY(-420px);
+    opacity: 0;
+  }
+  55% {
+    opacity: 1;
+  }
+}
+@keyframes flies {
+  to {
+    transform: translateY(-260px);
+    opacity: 0;
+  }
+}
+.stage__labels {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+[data-apart] .stage__labels {
+  opacity: 1;
+  transition: opacity 0.35s 0.35s;
+}
+.stage__labels path {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.stage__labels circle,
+.stage__labels text {
+  fill: var(--ink);
+}
+.stage__labels text {
+  font-size: 21px;
+  font-weight: 500;
+}
+
+.bill {
+  grid-area: bill;
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+  padding: 0.875rem max(1.25rem, 50vw - var(--wide) / 2) 0.875rem 3rem;
+  background: var(--surface);
+  box-shadow: 0 -1px 0 var(--line);
+}
+.bill__name {
+  font-weight: 700;
+  line-height: 1.25;
+}
+.bill__steps {
+  margin-top: 0.125rem;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+.bill__steps b {
+  font-weight: 500;
+  white-space: nowrap;
+}
+.bill__price {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 78rem) {
+  .builder {
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+  }
+  .stage__kebab {
+    padding-inline: 1.75rem;
+  }
+  .builder__head,
+  .builder__choose,
+  .bill {
+    padding-left: 2rem;
+  }
+  .bill .btn {
+    padding-inline: 1.125rem;
+  }
+}
+
+/* Phones and tablets: the picture stays under the header while the choices scroll by. */
+@media (max-width: 63.99rem) {
+  .builder {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: "head" "stage" "choose" "bill";
+  }
+  .builder__head,
+  .builder__choose,
+  .bill {
+    padding-inline: max(1rem, 50vw - 22rem);
+  }
+  .builder__head {
+    padding-block: 1.125rem 1rem;
+  }
+  .builder__head p {
+    margin-top: 0.375rem;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+  .stage {
+    z-index: 2;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+  }
+  .stage__kebab {
+    flex: none;
+    height: min(38dvh, 24rem);
+    padding: 0.5rem 0 0;
+  }
+  .stage[data-tall] .stage__kebab {
+    height: 52dvh;
+  }
+  .stage__tools {
+    padding: 0.25rem 0.75rem 0.625rem;
+  }
+  .stage__labels text {
+    font-size: 30px;
+  }
+  .bill {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-block: 0.625rem calc(0.625rem + env(safe-area-inset-bottom));
+  }
+  .bill .btn {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+  .bill__name {
+    overflow: hidden;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .bill__steps {
+    display: none;
+  }
+  .bill__price {
+    grid-area: 2 / 1;
+    font-size: 1.5rem;
+  }
+}
+/* A low window (a phone on its side) has no room for a picture that stays. */
+@media (max-width: 63.99rem) and (max-height: 34rem) {
+  .stage {
+    position: static;
+  }
+  .stage__kebab {
+    height: 70dvh;
+  }
+}
+@media (max-width: 30rem) {
+  .parts__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .part {
+    gap: 0.375rem;
+    padding-right: 0.5rem;
+  }
+  /* Three of a kind stand side by side with the picture on top, like the breads. */
+  .parts__grid--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .parts__grid--three .part {
+    position: relative;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+    padding: 0.375rem 0.25rem 0.5rem;
+    border-radius: 1rem;
+    text-align: center;
+  }
+  .parts__grid--three .part__mark {
+    position: absolute;
+    top: 0.375rem;
+    right: 0.375rem;
+  }
+  .choice__box--picture {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+@media (max-width: 22.5rem) {
+  .part {
+    gap: 0.25rem;
+    font-size: 0.9375rem;
+  }
+  .stage__tools {
+    gap: 0.5rem;
+  }
+  .stage__tools .btn {
+    padding-inline: 0.75rem;
+    white-space: nowrap;
+  }
+  .stage__tools .btn .icon {
+    display: none;
+  }
+}
