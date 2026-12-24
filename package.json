@@ -1,28 +1,23 @@
 {
-  "name": "react-kebab-v1",
-  "version": "0.1.0",
+  "name": "kebab-house",
+  "version": "2.0.0",
   "private": true,
   "homepage": "https://kebab.dawidolko.pl",
   "dependencies": {
-    "@testing-library/jest-dom": "^5.11.5",
-    "@testing-library/react": "^11.1.1",
-    "@testing-library/user-event": "^12.2.0",
-    "gh-pages": "^6.3.0",
     "react": "^17.0.1",
     "react-dom": "^17.0.1",
-    "react-icons": "^3.11.0",
-    "react-router": "^5.2.0",
     "react-router-dom": "^5.2.0",
-    "react-scripts": "5.0.1",
-    "styled-components": "^5.2.1",
-    "web-vitals": "^0.2.4"
+    "react-scripts": "5.0.1"
   },
   "scripts": {
     "start": "cross-env NODE_OPTIONS=--openssl-legacy-provider react-scripts start",
-    "build": "cross-env NODE_OPTIONS=--openssl-legacy-provider react-scripts build && node scripts/prerender.mjs",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject",
-    "publish": "gh-pages -d build"
+    "drawings": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/drawings.mjs",
+    "build": "cross-env NODE_OPTIONS=--openssl-legacy-provider react-scripts build && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/prerender.mjs",
+    "pictures": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/readme-pictures.mjs",
+    "lint": "eslint --ext .js,.mjs --max-warnings 0 src scripts tests",
+    "test": "react-scripts test --watchAll=false",
+    "check:build": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tests/build-check.mjs",
+    "verify": "npm run lint && npm test && npm run build && npm run check:build"
   },
   "eslintConfig": {
     "extends": [
@@ -43,7 +38,13 @@
     ]
   },
   "devDependencies": {
+    "@testing-library/jest-dom": "^5.11.5",
+    "@testing-library/react": "^11.1.1",
+    "@testing-library/user-event": "^12.2.0",
     "cross-env": "^7.0.3",
     "playwright-core": "^1.56.1"
+  },
+  "engines": {
+    "node": ">=22.18.0"
   }
 }
