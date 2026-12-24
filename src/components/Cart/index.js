@@ -1,3 +1,4 @@
+import { FaShoppingBasket } from "react-icons/fa";
 import { useEffect, useRef } from "react";
 import { useCart } from "../../context/CartContext";
 import {
@@ -75,7 +76,7 @@ const Cart = () => {
           count === 0 ? "Cart, empty" : `Cart, ${count} item${count === 1 ? "" : "s"}`
         }
       >
-        <span aria-hidden="true">🛒</span>
+        <FaShoppingBasket aria-hidden="true" />
         <span>Cart</span>
         {count > 0 && <CartCount aria-hidden="true">{count}</CartCount>}
       </CartButton>

@@ -9,8 +9,18 @@ export const CartButton = styled.button`
   border: none;
   color: #fff;
   font-size: 1rem;
+  min-height: 44px;
   cursor: pointer;
   padding: 6px 10px;
+  transition: color 0.2s ease-out;
+
+  svg {
+    font-size: 1.25rem;
+  }
+
+  &:hover {
+    color: #ffc26f;
+  }
 `;
 
 export const CartCount = styled.span`

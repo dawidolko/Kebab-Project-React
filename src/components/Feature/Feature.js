@@ -18,7 +18,7 @@ export const FeatureContainer = styled.div`
   padding: 0 1rem;
   width: 100%;
 
-  h1 {
+  h2 {
     font-size: clamp(3rem, 5vw, 5rem);
     color: #f8e9d2; /* Warm sand/beige tone */
   }
