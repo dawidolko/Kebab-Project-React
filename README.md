@@ -4,7 +4,7 @@
 
 # Kebab
 
-> 🥙 **The cart is in one place** — a restaurant menu in React where the badge, the buttons and the preview panel all read the same reducer
+> **The cart is in one place** — a restaurant menu in React where the badge, the buttons and the preview panel all read the same reducer
 
 **Kebab** is an ordering page for a kebab restaurant: the menu, a cart panel and a checkout preview. The cart lives in a React context with a reducer, because three separate parts of the tree need it at once — the add buttons on each product, the counter in the navbar and the panel that lists what you picked. Passing it down as props would have meant threading state through every layer between them.
 
@@ -16,39 +16,31 @@ The site is a static build published to GitHub Pages, styled with styled-compone
 ![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-deployed-222222?logo=githubpages&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-**[Live site](https://kebab.dawidolko.pl/)** · [Screenshots](#️-screenshots) · [Getting started](#-getting-started)
+**[Live site](https://kebab.dawidolko.pl/)** · [Screenshots](#screenshots) · [Getting started](#getting-started)
 
----
+## Features
 
-## 🎯 Key Features
+- **One cart, three consumers**: `CartContext` holds the items and the open/closed state; the product buttons dispatch into it, the navbar badge counts it and the cart panel renders it. No prop drilling, no duplicated totals.
+- **Quantities keyed by product name**: the name is unique in the data file and is also what the customer reads, so a duplicate key would show up as a visible bug rather than a silent one.
+- **A panel, not a separate page**: the cart slides over the menu, so adding a second item never costs you your place in the list.
+- **Menu driven by data**: products come from a data file, so extending the menu means editing a list, not writing components.
+- **Styled with styled-components**: styles travel with the component they belong to; the global reset lives in `GlobalStyle.js`.
+- **Responsive from the start**: the menu is a grid on a desktop and a single column on a phone, with the cart becoming a full-height panel.
 
-- **One cart, three consumers** — `CartContext` holds the items and the open/closed state; the product buttons dispatch into it, the navbar badge counts it and the cart panel renders it. No prop drilling, no duplicated totals.
-- **Quantities keyed by product name** — the name is unique in the data file and is also what the customer reads, so a duplicate key would show up as a visible bug rather than a silent one.
-- **A panel, not a separate page** — the cart slides over the menu, so adding a second item never costs you your place in the list.
-- **Menu driven by data** — products come from a data file, so extending the menu means editing a list, not writing components.
-- **Styled with styled-components** — styles travel with the component they belong to; the global reset lives in `GlobalStyle.js`.
-- **Responsive from the start** — the menu is a grid on a desktop and a single column on a phone, with the cart becoming a full-height panel.
-
----
-
-## 🖼️ Screenshots
+## Screenshots
 
 <p align="center">
   <img src="docs/readme/desktop.webp" alt="Kebab on a desktop screen" width="74%">
   <img src="docs/readme/mobile.webp" alt="Kebab on a phone" width="22%">
 </p>
 
----
-
-## 🎬 Demo
+## Demo
 
 <p align="center">
   <img src="docs/readme/demo.webp" alt="Kebab: a short scroll through the live site" width="80%">
 </p>
 
----
-
-## 🛠️ Technology Stack
+## Technology Stack
 
 | Technology            | Version | Role                                                       |
 | --------------------- | ------- | ---------------------------------------------------------- |
@@ -58,9 +50,7 @@ The site is a static build published to GitHub Pages, styled with styled-compone
 | **react-icons**       | 3       | Icon set.                                                  |
 | **gh-pages**          | 3       | Publishing the build to GitHub Pages.                      |
 
----
-
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -88,15 +78,11 @@ npm run build   # production build into build/
 npm run publish # deploy build/ to GitHub Pages
 ```
 
----
-
-## ♿ Accessibility
+## Accessibility
 
 An accessibility panel in the corner of every page changes text size, contrast, font and motion, and remembers the choice on the device. It sits on top of the markup and does not replace accessible markup.
 
----
-
-## 📁 Project Structure
+## Project Structure
 
 ```
 Kebab-Project-React/
@@ -117,16 +103,16 @@ Kebab-Project-React/
     └── images/
 ```
 
----
+## Support
 
-## 📄 License
+If Kebab was useful to you, you can support further work through [GitHub Sponsors](https://github.com/sponsors/dawidolko) or [Buy Coffee](https://buycoffee.to/dawidolko).
 
-MIT © [Dawid Olko](https://dawidolko.pl) Fonts and other third-party material keep their own licences, listed in [CREDITS.md](CREDITS.md).
+## License
 
----
+[MIT](LICENSE) © [Dawid Olko](https://dawidolko.pl). Fonts and other third-party material keep their own licences, listed in [CREDITS.md](CREDITS.md).
 
-## 👨‍💻 Author
+## Author
 
-**Dawid Olko** · Fullstack / AI Developer
+**Dawid Olko**, Fullstack / AI Developer
 
-[Portfolio](https://olkodawid.dawidolko.pl) · [CV](https://cv.dawidolko.pl) · [LinkedIn](https://www.linkedin.com/in/dawidolko/) · [GitHub](https://github.com/dawidolko)
+[Website](https://dawidolko.pl) · [Portfolio](https://olkodawid.dawidolko.pl) · [CV](https://cv.dawidolko.pl) · [LinkedIn](https://www.linkedin.com/in/dawidolko/) · [GitHub](https://github.com/dawidolko)
