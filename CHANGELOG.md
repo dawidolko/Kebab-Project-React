@@ -4,6 +4,14 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 
 ## Unreleased
 
+## 2.0.2 (2026-12-25)
+
+The old look, polished.
+
+- The navigation stands in one group.
+- Dishes are named after what their photographs show.
+- A test of the cart.
+
 ## 2.0.1 (2026-12-24)
 
 This release describes Kebab as it is published now.
