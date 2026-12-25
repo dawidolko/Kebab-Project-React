@@ -6,7 +6,7 @@ export const site = {
   name: "Kebab House",
   locale: "en_US",
   image: "/og-image.jpg",
-  imageAlt: "Kebab House website home page",
+  imageAlt: "The home page of Kebab House with the headline Greatest kebab ever over a photograph of a kebab",
   outDir: "build",
   rootId: "root",
   heroSelector: "[data-hero]",
