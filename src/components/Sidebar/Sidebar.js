@@ -1,3 +1,6 @@
+/* The menu drawer of the site.
+   SidebarLink: A same-page anchor rather than a router Link: these entries jump to a section of this page,
+   which react-router would treat as a route change. */
 import styled from "styled-components";
 import { FaTimes } from "react-icons/fa";
 
@@ -44,8 +47,6 @@ export const SidebarMenu = styled.div`
   }
 `;
 
-/* A same-page anchor rather than a router Link: these entries jump to a
-   section of this page, which react-router would treat as a route change. */
 export const SidebarLink = styled.a`
   display: flex;
   align-items: center;

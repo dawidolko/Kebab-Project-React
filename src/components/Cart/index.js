@@ -1,3 +1,7 @@
+/* Cart control for the navigation bar: a button carrying the item count, plus a preview panel listing what is in
+   the basket.
+   Escape closes the preview and returns focus to the button that opened it, so a keyboard user is never left
+   stranded inside a dismissed panel. */
 import { FaShoppingBasket } from "react-icons/fa";
 import { useEffect, useRef } from "react";
 import { useCart } from "../../context/CartContext";
@@ -13,10 +17,6 @@ import {
   Empty,
 } from "./Cart";
 
-/**
- * Cart control for the navigation bar: a button carrying the item count, plus
- * a preview panel listing what is in the basket.
- */
 const Cart = () => {
   const {
     items,
@@ -34,8 +34,6 @@ const Cart = () => {
   const panelRef = useRef(null);
   const buttonRef = useRef(null);
 
-  // Escape closes the preview and returns focus to the button that opened it,
-  // so a keyboard user is never left stranded inside a dismissed panel.
   useEffect(() => {
     if (!isOpen) return undefined;
 

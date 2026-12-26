@@ -1,14 +1,11 @@
+/* The cart lives in a context rather than in the page component because three separate parts of the tree need
+   it: the product buttons that add to it, the navbar badge that counts it, and the preview panel that lists
+   it. Quantities are keyed by product name, which is unique in the data file and is also what the user sees —
+   so a duplicate key would be a visible data bug rather than a silent one.
+   Opening on add is the feedback that the click did something; without it the only change is a small number
+   in the corner, which is easy to miss.
+   priceToNumber: Prices are authored as "$12.99" strings, so parse before summing. */
 import { createContext, useCallback, useContext, useMemo, useReducer } from "react";
-
-/*
-  The cart lives in a context rather than in the page component because three
-  separate parts of the tree need it: the product buttons that add to it, the
-  navbar badge that counts it, and the preview panel that lists it.
-
-  Quantities are keyed by product name, which is unique in the data file and is
-  also what the user sees — so a duplicate key would be a visible data bug
-  rather than a silent one.
-*/
 
 const CartContext = createContext(null);
 
@@ -23,8 +20,6 @@ function reducer(state, action) {
             i.name === action.item.name ? { ...i, qty: i.qty + 1 } : i
           )
         : [...state.items, { ...action.item, qty: 1 }];
-      // Opening on add is the feedback that the click did something; without it
-      // the only change is a small number in the corner, which is easy to miss.
       return { items, isOpen: true };
     }
     case "remove":
@@ -46,7 +41,6 @@ function reducer(state, action) {
   }
 }
 
-/** Prices are authored as "$12.99" strings, so parse before summing. */
 function priceToNumber(price) {
   const parsed = Number.parseFloat(String(price).replace(/[^0-9.]/g, ""));
   return Number.isFinite(parsed) ? parsed : 0;

@@ -2,6 +2,7 @@
  * Navbar support entry next to the cart and its dropdown panel, plus the
  * section at the end of the sidebar. Below 768 px the sidebar carries the
  * options and the nav keeps only the logo, the cart and the menu icon.
+ * @media (max-width: 767px): On phones the sidebar content rises above the floating buttons in the corner.
  */
 .nav-support,
 .sidebar-support {
@@ -32,7 +33,6 @@
   margin: 0 auto;
 }
 
-/* On phones the sidebar content rises above the floating buttons in the corner. */
 @media (max-width: 767px) {
   .sidebar-support {
     margin-bottom: 120px;

@@ -1,3 +1,5 @@
+/* One section of the menu: a heading and the product cards with their add buttons.
+   ProductsHeading: A section heading, not the page title — the hero owns the single h1. */
 import styled from "styled-components";
 
 export const ProductsContainer = styled.div`
@@ -41,7 +43,6 @@ export const ProductImg = styled.img`
   }
 `;
 
-/* A section heading, not the page title — the hero owns the single h1. */
 export const ProductsHeading = styled.h2`
   font-size: clamp(2rem, 2.5vw, 3rem);
   text-align: center;
